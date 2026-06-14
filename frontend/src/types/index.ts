@@ -13,55 +13,18 @@ export interface Constellation {
   lines: [number, number][]  // pairs of star indices
 }
 
-export interface HorizontalCoords {
-  alt: number  // altitude in degrees
-  az: number   // azimuth in degrees (0 = north, 90 = east)
-}
-
 export interface ObservationTarget {
-  id: string
-  name: string
-  nameCn?: string
-  type: 'star' | 'constellation'
-  ra: number
-  dec: number
-  mag: number
-  spectral?: string
-  starIndices?: number[]
-  coords: HorizontalCoords
-  riseAz: number
-  setAz: number
-  transitAlt: number
-  score: number
-  durationMinutes: number
-  notes: string
-}
-
-export interface ObservationScheduleItem {
-  index: number
-  target: ObservationTarget
-  startTime: Date
-  endTime: Date
-  startTimeStr: string
-  endTimeStr: string
-  durationStr: string
-  altStart: number
-  azStart: string
-  tips: string[]
+  star: Star
+  constellation: string
+  constellationCn: string
+  riseTime: number   // timestamp ms, when alt crosses 15°
+  transitTime: number // timestamp ms, when alt is max
+  setTime: number    // timestamp ms, when alt drops below 15°
+  maxAlt: number     // maximum altitude in degrees
 }
 
 export interface ObservationPlan {
-  generatedAt: Date
-  observerLat: number
-  startTime: Date
-  endTime: Date
-  totalDurationMinutes: number
+  anchorDate: Date   // reference anchor (date's noon used as window start)
+  latitude: number
   targets: ObservationTarget[]
-  schedule: ObservationScheduleItem[]
-  summary: {
-    totalTargets: number
-    visibleTargets: number
-    bestWindow: string
-    recommendation: string
-  }
 }
